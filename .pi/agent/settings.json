@@ -2,19 +2,17 @@
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "packages": [
     "https://github.com/default-anton/pi-librarian",
-    "https://github.com/nicehiro/pi-relay",
     "https://github.com/davebcn87/pi-autoresearch.git",
     "npm:pi-subagents",
     "https://github.com/nicehiro/pi-arxiv",
     "npm:pi-web-access",
-    "npm:pi-markdown-preview",
-    "npm:@qraxiss/pi-gemini-auth"
+    "npm:pi-markdown-preview"
   ],
-  "theme": "system",
-  "lastChangelogVersion": "1.6.1",
+  "theme": "zed-one-dark",
+  "lastChangelogVersion": "1.10.0",
   "hideThinkingBlock": false,
   "defaultProvider": "openai",
-  "defaultModel": "gpt-6.2-astra",
+  "defaultModel": "gpt-6.3-astra",
   "defaultThinkingLevel": "high",
   "modelThinkingLevels": {
     "anthropic/claude-sonnet-5-5": "high"
@@ -28,11 +26,10 @@
     "~/.codex/skills"
   ],
   "enabledModels": [
-    "openai/gpt-6.2-astra:high",
+    "openai/gpt-6.3-astra:high",
     "anthropic/claude-fable-5-2:medium",
     "anthropic/claude-opus-5-5:high",
     "anthropic/claude-sonnet-5-5:high",
-    "openai/gpt-6.2-sol:high",
     "xai/grok-4.7:medium"
   ],
   "subagents": {
@@ -42,7 +39,7 @@
         "thinking": "high"
       },
       "delegate": {
-        "model": "openai/gpt-6.2-sol",
+        "model": "openai/gpt-6.3-astra",
         "thinking": "high"
       },
       "oracle": {
@@ -66,7 +63,7 @@
         "thinking": "medium"
       },
       "worker": {
-        "model": "openai/gpt-6.2-sol",
+        "model": "openai/gpt-6.3-astra",
         "thinking": "high"
       }
     }
@@ -74,7 +71,7 @@
   "tuiMode": "fullscreen",
   "extensionChangelogVersions": {
     "{\"source\":\"https://github.com/default-anton/pi-librarian\",\"scope\":\"user\"}": "1.3.7",
-    "{\"source\":\"https://github.com/davebcn87/pi-autoresearch.git\",\"scope\":\"user\"}": "1.9.0",
+    "{\"source\":\"https://github.com/davebcn87/pi-autoresearch.git\",\"scope\":\"user\"}": "2.4.0",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:@qraxiss/pi-gemini-auth\",\"scope\":\"user\"}": "0.5.1"

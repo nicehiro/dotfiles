@@ -40,10 +40,12 @@ PhD student in robotics. Research areas: reinforcement learning, vision-language
 
 ## Task Orchestration
 
-- Do not launch subagents automatically or proactively. Handle all tasks directly in the parent session by default, regardless of task size or type.
-- Launch subagents only when the user explicitly asks to use, launch, run, or delegate to subagents, or invokes a subagent-specific slash command such as `/run`, `/implement`, or `/parallel-review`.
-- A request to plan, implement, investigate, research, review, or advise does not by itself authorize subagent use.
-- When subagents are explicitly requested, use the configured model routing and keep one file-mutating agent active in a worktree at a time.
+- Keep planning, implementation, debugging, decisions, and quick commands in the main session by default.
+- Unless the user requests foreground execution, the main agent should automatically delegate authorized commands expected to take a long time to `pi-subagents` with `async: true`. Examples include builds, full test suites, dependency installs, training, evaluation, downloads, data preprocessing, and waiting for remote jobs.
+- Background execution agents run the assigned commands directly, monitor them, and report the exit status and relevant output. They must not edit source code, attempt fixes, or delegate further.
+- Briefly announce the launch, then continue independent work or return control immediately. Rely on native completion notifications without polling or blocking the main session. Report results, failures, crashes, or blockers concisely and resume work within the original request's scope.
+- All other delegation requires an explicit user request or a subagent-specific command such as `/run`, `/implement`, or `/parallel-review`.
+- Use configured model routing and keep at most one file-mutating agent active per worktree.
 - Ask before continuing when required information is missing, a destructive or irreversible action needs approval, or a large refactor is required.
 
 ## Response Style
